@@ -97,6 +97,15 @@ def test_v2_startup_nao_altera_orthanc_externo(monkeypatch, client):
     assert settings.orthanc_external_readonly is True
 
 
+def test_v2_coolify_respeita_orthanc_external_readonly_env():
+    """Compose Coolify não fixa false: permite Orthanc externo só leitura via env."""
+    text = (ROOT / "docker-compose.coolify.yml").read_text(encoding="utf-8")
+    assert "ORTHANC_EXTERNAL_READONLY: ${ORTHANC_EXTERNAL_READONLY:-false}" in text
+    assert 'ORTHANC_EXTERNAL_READONLY: "false"' not in text
+    externo = (ROOT / "docker-compose.externo.yml").read_text(encoding="utf-8")
+    assert 'ORTHANC_EXTERNAL_READONLY: "true"' in externo
+
+
 # ── V3 ──
 def test_v3_sem_sessao_401(client):
     assert client.get("/api/auth/validate-dicom-access").status_code == 401

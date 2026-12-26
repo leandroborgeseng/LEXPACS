@@ -232,6 +232,8 @@ Rollback: redeploy de commit anterior no Coolify (volumes intactos) ou `git reve
 | Cookie não persiste | `COOKIE_SECURE=true` sem HTTPS | Ativar TLS no Coolify |
 | Modalidade não envia | Firewall 4242 | Abrir porta para IP da modalidade |
 | Modal "LEX PACS / request failed" na worklist | Orthanc (`server`) indisponível — gateway devolve **502** em `/dicom-web` | `curl -b cookies.txt https://seu-dominio/clinica-api/health` → `"storage": false`; ver logs do container `server`; apagar volume `server-config` se `orthanc.json` inválido; conferir `POSTGRES_PASSWORD` |
+| HTTP 503 / `HostSNI("${lex_pacs_domain:-localhost}")` inválido | Coolify com `is_container_label_escape_enabled=true` transforma `${LEX_PACS_DOMAIN}` em literal nas labels Traefik | No recurso Coolify: **desligar** escape de labels e definir `LEX_PACS_DOMAIN` (= FQDN do gateway, sem `https://`); redeploy |
+| Orthanc externo: portal ainda tenta MWL/HL7/config | `ORTHANC_EXTERNAL_READONLY` omitida ou `false` | Definir `ORTHANC_URL` (ex. `http://172.21.31.198:8042`), usuário de leitura e `ORTHANC_EXTERNAL_READONLY=true`; o compose respeita a env (default `false`) |
 | `OIDC_PUBLIC_ISSUER_URL` vazia / login Keycloak quebra | Variável definida como `''` no Coolify (legado) | **Remover** `OIDC_PUBLIC_ISSUER_URL` das env vars — não está mais no compose; o portal deriva de `OHIF_VIEWER_URL`; `/clinica-api/auth/clinical/config` deve mostrar `issuer` preenchido |
 
 Logs:

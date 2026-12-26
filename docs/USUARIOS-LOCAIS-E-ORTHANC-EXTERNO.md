@@ -6,7 +6,7 @@
 - O gateway repassa ao Orthanc **só GET/HEAD** em `/dicom-web` e `/wado` (STOW/PUT/DELETE → 403), sempre depois do `auth_request`.
   As credenciais do Orthanc saem do env do gateway; o `Authorization` e os cookies do navegador não chegam ao Orthanc.
 - Sem sessão: `/dicom-web` e `/wado` → 401; `/viewer/` → 302 para o login.
-- `ORTHANC_EXTERNAL_READONLY=true` (padrão): o portal não grava config/plugins/worklists no Orthanc e não liga MWL/HL7/MPPS/migração no startup.
+- `ORTHANC_EXTERNAL_READONLY=true` (padrão no código / `docker-compose.externo.yml`): o portal não grava config/plugins/worklists no Orthanc e não liga MWL/HL7/MPPS/migração no startup. No Coolify (`docker-compose.coolify.yml`) o default do compose é `false` (Orthanc embarcado); defina `true` na UI para Orthanc externo. O gateway já bloqueia POST/PUT/DELETE em `/dicom-web` e `/wado` (só GET).
 - Piloto (V4): primeiro num Orthanc de teste; no Orthanc real, só leitura, com usuário de leitura e aprovação do Leandro.
 
 ## Usuários locais

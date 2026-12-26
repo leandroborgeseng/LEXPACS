@@ -55,7 +55,8 @@ OIDC_ENABLED=true
 CLINICAL_LOCAL_AUTH_ENABLED=false
 ```
 
-`LEX_PACS_DOMAIN` e `LETSENCRYPT_EMAIL` **não são necessários** no Coolify — o domínio e o certificado ficam na UI.
+`LETSENCRYPT_EMAIL` **não é necessário** no Coolify — o certificado fica na UI.
+`LEX_PACS_DOMAIN` **é necessário** no Coolify com as labels Traefik do `docker-compose.coolify.yml` (regra `Host(...)`): defina o FQDN (sem `https://`) e **desligue** `is_container_label_escape_enabled` no recurso, senão o `$` vira literal e o Traefik devolve 503.
 
 Detalhes: [COOLIFY.md](./COOLIFY.md)
 

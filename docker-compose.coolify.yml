@@ -128,7 +128,8 @@ services:
       LEX_LAUDOS_HABILITADO: ${LEX_LAUDOS_HABILITADO:-false}
       LOCAL_USERS_DB_PATH: /lex-data/users.db
       SESSION_IDLE_MINUTES: ${SESSION_IDLE_MINUTES:-30}
-      ORTHANC_EXTERNAL_READONLY: "false"
+      # false = Orthanc embarcado (padrão). true = Orthanc externo só leitura (respeita env do Coolify).
+      ORTHANC_EXTERNAL_READONLY: ${ORTHANC_EXTERNAL_READONLY:-false}
       BACKUP_RETENTION_DAILY: ${BACKUP_RETENTION_DAILY:-7}
       BACKUP_RETENTION_WEEKLY: ${BACKUP_RETENTION_WEEKLY:-4}
       BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-14}
@@ -173,6 +174,8 @@ services:
       # Coolify/Traefik v3.7: o proxy NÃO grava access log (a URL pode ter query string com
       # nome/ID de paciente). Routers explícitos, com prioridade acima dos gerados pelo Coolify.
       # Regra de teste: todo router traefik.http.routers.<nome> precisa de observability.accesslogs=false.
+      # Coolify: desligar is_container_label_escape_enabled e definir LEX_PACS_DOMAIN (= FQDN do
+      # gateway). Com escape ligado, ${LEX_PACS_DOMAIN} vira literal e o Traefik devolve 503.
       - "traefik.enable=true"
       - "traefik.http.services.lexpacs-gateway.loadbalancer.server.port=80"
       - "traefik.http.routers.lexpacs-http.rule=Host(`${LEX_PACS_DOMAIN:-localhost}`)"
